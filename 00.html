@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>A Little Surprise 🎂</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Arial, Helvetica, sans-serif;
+    background:#090014;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* ---------- INTRO ---------- */
+
+#intro{
+    position:fixed;
+    inset:0;
+    background:
+        radial-gradient(circle at center,#2b0054,#090014 70%);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    z-index:9999;
+    transition:1s;
+}
+
+.introBox{
+    width:90%;
+    max-width:600px;
+    padding:40px 25px;
+}
+
+.lock{
+    font-size:80px;
+    animation:float 2s infinite ease-in-out;
+}
+
+.introBox h1{
+    font-size:clamp(35px,8vw,65px);
+    margin:20px 0;
+}
+
+.introBox p{
+    font-size:18px;
+    opacity:.8;
+    margin-bottom:30px;
+}
+
+.startBtn{
+    padding:16px 35px;
+    border:none;
+    border-radius:50px;
+    background:linear-gradient(45deg,#ff1493,#8a2be2);
+    color:white;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+    box-shadow:0 0 30px #ff1493;
+    transition:.3s;
+}
+
+.startBtn:hover{
+    transform:scale(1.1);
+}
+
+/* ---------- MAIN ---------- */
+
+#main{
+    min-height:100vh;
+    display:none;
+}
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:30px;
+    position:relative;
+    background:
+        radial-gradient(circle at 50% 40%,#450080,#10001e 70%);
+}
+
+.heroContent{
+    z-index:5;
+}
+
+.small{
+    font-size:18px;
+    letter-spacing:4px;
+    opacity:.7;
+}
+
+.hero h1{
+    font-size:clamp(45px,10vw,95px);
+    margin:20px 0;
+    background:linear-gradient(90deg,#fff,#ffd700,#ff69b4,#fff);
+    background-size:300%;
+    -webkit-background-clip:text;
+    color:transparent;
+    animation:shine 4s linear infinite;
+}
+
+.name{
+    font-size:clamp(28px,6vw,50px);
+    color:#ffd700;
+    text-shadow:0 0 25px #ffd700;
+    animation:glow 2s infinite alternate;
+}
+
+.scroll{
+    margin-top:45px;
+    opacity:.6;
+    animation:bounce 1.5s infinite;
+}
+
+/* ---------- SECTIONS ---------- */
+
+section{
+    min-height:100vh;
+    padding:80px 20px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+}
+
+.sectionBox{
+    width:100%;
+    max-width:900px;
+}
+
+.sectionTitle{
+    font-size:clamp(35px,7vw,60px);
+    margin-bottom:30px;
+}
+
+/* ---------- CAKE ---------- */
+
+.cakeArea{
+    margin-top:40px;
+}
+
+.cake{
+    position:relative;
+    width:220px;
+    height:130px;
+    margin:80px auto 30px;
+}
+
+.layer{
+    position:absolute;
+    left:0;
+    width:220px;
+    height:55px;
+    border-radius:15px;
+    background:linear-gradient(#ff8acb,#ff1493);
+    box-shadow:0 10px 20px #0008;
+}
+
+.layer1{
+    bottom:0;
+}
+
+.layer2{
+    bottom:45px;
+    width:180px;
+    left:20px;
+}
+
+.icing{
+    position:absolute;
+    top:45px;
+    left:20px;
+    width:180px;
+    height:20px;
+    background:#fff;
+    border-radius:0 0 20px 20px;
+}
+
+.candle{
+    position:absolute;
+    width:12px;
+    height:55px;
+    background:#ffd700;
+    top:-25px;
+    left:104px;
+    border-radius:5px;
+}
+
+.flame{
+    position:absolute;
+    width:18px;
+    height:25px;
+    background:#ffb300;
+    border-radius:50% 50% 50% 0;
+    transform:rotate(-45deg);
+    top:-48px;
+    left:101px;
+    box-shadow:0 0 25px orange;
+    animation:flicker .25s infinite alternate;
+}
+
+.cutBtn{
+    padding:16px 35px;
+    border:none;
+    border-radius:50px;
+    background:linear-gradient(45deg,#ff1493,#ff4500);
+    color:white;
+    font-size:19px;
+    font-weight:bold;
+    cursor:pointer;
+    box-shadow:0 0 25px #ff1493;
+    transition:.3s;
+}
+
+.cutBtn:hover{
+    transform:scale(1.08);
+}
+
+/* ---------- SURPRISE BOXES ---------- */
+
+.surprises{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:25px;
+    margin-top:50px;
+}
+
+.box{
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.2);
+    border-radius:25px;
+    padding:30px 20px;
+    cursor:pointer;
+    transition:.4s;
+    backdrop-filter:blur(10px);
+}
+
+.box:hover{
+    transform:translateY(-10px) scale(1.03);
+    box-shadow:0 0 30px #ff1493;
+}
+
+.boxIcon{
+    font-size:55px;
+    margin-bottom:15px;
+}
+
+.hiddenText{
+    display:none;
+    margin-top:15px;
+    line-height:1.6;
+    color:#ffd9f0;
+}
+
+/* ---------- SMILE CARDS ---------- */
+
+.smiles{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+    margin-top:40px;
+}
+
+.smileCard{
+    padding:25px;
+    border-radius:20px;
+    background:linear-gradient(145deg,#22003b,#12001f);
+    border:1px solid #ffffff22;
+    transition:.4s;
+}
+
+.smileCard:hover{
+    transform:rotate(-2deg) scale(1.04);
+}
+
+/* ---------- FINAL ---------- */
+
+.final{
+    background:
+        radial-gradient(circle,#4b006e,#090014 70%);
+}
+
+.finalMessage{
+    font-size:clamp(20px,4vw,30px);
+    line-height:1.8;
+    max-width:750px;
+    margin:auto;
+}
+
+.bigHeart{
+    font-size:90px;
+    animation:heartbeat 1.2s infinite;
+    margin-bottom:30px;
+}
+
+.finalBtn{
+    margin-top:35px;
+    padding:16px 35px;
+    border:2px solid #fff;
+    border-radius:50px;
+    background:transparent;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+}
+
+#secret{
+    display:none;
+    margin-top:30px;
+    font-size:24px;
+    color:#ffd700;
+}
+
+/* ---------- BALLOONS ---------- */
+
+.balloon{
+    position:fixed;
+    bottom:-150px;
+    width:45px;
+    height:60px;
+    border-radius:50%;
+    z-index:2;
+    opacity:.7;
+    animation:fly linear infinite;
+}
+
+.balloon:after{
+    content:"";
+    position:absolute;
+    width:2px;
+    height:90px;
+    background:#fff8;
+    left:50%;
+    top:58px;
+}
+
+.b1{left:5%;background:#ff1493;animation-duration:11s;}
+.b2{left:25%;background:#ffd700;animation-duration:14s;animation-delay:2s;}
+.b3{left:55%;background:#00e5ff;animation-duration:12s;animation-delay:4s;}
+.b4{left:85%;background:#7cff00;animation-duration:15s;animation-delay:1s;}
+
+/* ---------- CONFETTI ---------- */
+
+.confetti{
+    position:fixed;
+    top:-20px;
+    width:8px;
+    height:14px;
+    z-index:10000;
+    animation:fall 4s linear forwards;
+}
+
+/* ---------- FIREWORK ---------- */
+
+.firework{
+    position:fixed;
+    width:8px;
+    height:8px;
+    border-radius:50%;
+    z-index:9998;
+    animation:explode 1s ease-out forwards;
+}
+
+/* ---------- ANIMATIONS ---------- */
+
+@keyframes shine{
+    0%{background-position:0%}
+    100%{background-position:300%}
+}
+
+@keyframes glow{
+    from{text-shadow:0 0 10px #ffd700}
+    to{text-shadow:0 0 40px #ffd700,0 0 70px #ff1493}
+}
+
+@keyframes float{
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(-15px)}
+}
+
+@keyframes bounce{
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(-10px)}
+}
+
+@keyframes flicker{
+    from{transform:rotate(-45deg) scale(.9)}
+    to{transform:rotate(-45deg) scale(1.1)}
+}
+
+@keyframes fly{
+    from{transform:translateY(0) rotate(0)}
+    to{transform:translateY(-120vh) rotate(25deg)}
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(110vh) rotate(720deg);
+    }
+}
+
+@keyframes explode{
+    0%{
+        transform:scale(1);
+        opacity:1;
+    }
+    100%{
+        transform:scale(18);
+        opacity:0;
+    }
+}
+
+@keyframes heartbeat{
+    0%,100%{transform:scale(1)}
+    50%{transform:scale(1.15)}
+}
+
+/* ---------- MOBILE ---------- */
+
+@media(max-width:600px){
+    .cake{
+        transform:scale(.8);
+        margin-top:50px;
+    }
+
+    section{
+        padding:70px 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- INTRO -->
+<div id="intro">
+
+    <div class="introBox">
+
+        <div class="lock">🔐</div>
+
+        <h1>Something Special Awaits...</h1>
+
+        <p>
+            This isn't just a birthday wish.<br>
+            There's a little journey waiting inside. ✨
+        </p>
+
+        <button class="startBtn" onclick="startExperience()">
+            ✨ Unlock The Surprise
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- MAIN WEBSITE -->
+<div id="main">
+
+<!-- BALLOONS -->
+<div class="balloon b1"></div>
+<div class="balloon b2"></div>
+<div class="balloon b3"></div>
+<div class="balloon b4"></div>
+
+
+<!-- HERO -->
+<section class="hero">
+
+    <div class="heroContent">
+
+        <div class="small">A SPECIAL MESSAGE FOR</div>
+
+        <!-- CHANGE NAME HERE -->
+        <div class="name">ABHILEKH 💫</div>
+
+        <h1>Happy Birthday!</h1>
+
+        <p style="font-size:20px;">
+            Today isn't just another day...<br>
+            It's a reason to celebrate YOU. 🎉
+        </p>
+
+        <div class="scroll">
+            ↓ Keep scrolling... there's more ↓
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CAKE -->
+<section>
+
+    <div class="sectionBox">
+
+        <h2 class="sectionTitle">
+            🎂 First Surprise
+        </h2>
+
+        <p style="font-size:20px;">
+            The cake is ready...
+            <br>
+            But there's one thing missing.
+        </p>
+
+        <div class="cakeArea">
+
+            <div class="cake">
+
+                <div class="flame"></div>
+
+                <div class="candle"></div>
+
+                <div class="icing"></div>
+
+                <div class="layer layer2"></div>
+
+                <div class="layer layer1"></div>
+
+            </div>
+
+            <button class="cutBtn" onclick="cutCake()">
+                🔪 Cut The Cake 🎂
+            </button>
+
+        </div>
+
+        <p id="cakeMessage"
+        style="display:none;margin-top:30px;font-size:25px;color:#ffd700;">
+            🎉 CAKE CUT! 🎉
+            <br><br>
+            Okay... that was only the beginning. 😏
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- SURPRISES -->
+<section>
+
+    <div class="sectionBox">
+
+        <h2 class="sectionTitle">
+            🎁 More Surprises
+        </h2>
+
+        <p>
+            Don't stop here...
+            <br>
+            Open each box. 👀
+        </p>
+
+        <div class="surprises">
+
+            <div class="box" onclick="openBox(this)">
+                <div class="boxIcon">💌</div>
+                <h3>A Little Message</h3>
+                <div class="hiddenText">
+                    Some people make ordinary days feel
+                    a little brighter just by being around.
+                    Keep being that person. ✨
+                </div>
+            </div>
+
+
+            <div class="box" onclick="openBox(this)">
+                <div class="boxIcon">🌟</div>
+                <h3>Your Superpower</h3>
+                <div class="hiddenText">
+                    Making people smile without even
+                    realizing you're doing it. 😄
+                </div>
+            </div>
+
+
+            <div class="box" onclick="openBox(this)">
+                <div class="boxIcon">🎈</div>
+                <h3>Today's Mission</h3>
+                <div class="hiddenText">
+                    Smile at least 10 times today.
+                    Eat something delicious.
+                    And enjoy every little moment. 🎉
+                </div>
+            </div>
+
+
+            <div class="box" onclick="openBox(this)">
+                <div class="boxIcon">🎁</div>
+                <h3>One Last Thing...</h3>
+                <div class="hiddenText">
+                    You're officially required to have
+                    an AMAZING birthday. No excuses. 😎
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- REASONS TO SMILE -->
+<section>
+
+    <div class="sectionBox">
+
+        <h2 class="sectionTitle">
+            😊 Reasons To Smile
+        </h2>
+
+        <div class="smiles">
+
+            <div class="smileCard">
+                🌈
+                <h3>New Memories</h3>
+                <br>
+                There's another year ahead
+                waiting to be filled with
+                amazing moments.
+            </div>
+
+            <div class="smileCard">
+                🚀
+                <h3>New Adventures</h3>
+                <br>
+                New places, new experiences,
+                new stories to tell.
+            </div>
+
+            <div class="smileCard">
+                ⭐
+                <h3>Keep Shining</h3>
+                <br>
+                Never forget how much
+                your presence can brighten
+                someone's day.
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FINAL -->
+<section class="final">
+
+    <div class="sectionBox">
+
+        <div class="bigHeart">💖</div>
+
+        <h2 class="sectionTitle">
+            And Finally...
+        </h2>
+
+        <div class="finalMessage">
+
+            I hope this little surprise
+            made you smile.
+
+            <br><br>
+
+            Life is made of tiny moments —
+            laughs, memories, unexpected surprises
+            and people who make the journey better.
+
+            <br><br>
+
+            So here's to another amazing chapter.
+
+            <br><br>
+
+            🎂 Happy Birthday! 🎂
+            <br>
+            Keep smiling.
+            Keep dreaming.
+            Keep being YOU. ✨
+
+        </div>
+
+        <button class="finalBtn" onclick="showSecret()">
+            🔐 One Final Secret
+        </button>
+
+        <div id="secret">
+            ✨ P.S. — You made it to the end! ✨
+            <br><br>
+            Now go enjoy your birthday! 🥳🎂🎈
+        </div>
+
+    </div>
+
+</section>
+
+</div>
+
+
+<script>
+
+/* START EXPERIENCE */
+
+function startExperience(){
+
+    document.getElementById("intro").style.opacity="0";
+
+    setTimeout(()=>{
+
+        document.getElementById("intro").style.display="none";
+        document.getElementById("main").style.display="block";
+
+        createConfetti(80);
+
+    },800);
+
+}
+
+
+/* CAKE CUT */
+
+function cutCake(){
+
+    document.querySelector(".flame").style.display="none";
+
+    document.getElementById("cakeMessage").style.display="block";
+
+    createConfetti(150);
+
+    fireworks();
+
+}
+
+
+/* SURPRISE BOX */
+
+function openBox(box){
+
+    const text=box.querySelector(".hiddenText");
+
+    if(text.style.display==="block"){
+
+        text.style.display="none";
+
+    }else{
+
+        text.style.display="block";
+
+        createConfetti(25);
+
+    }
+
+}
+
+
+/* FINAL SECRET */
+
+function showSecret(){
+
+    document.getElementById("secret").style.display="block";
+
+    createConfetti(100);
+
+    fireworks();
+
+}
+
+
+/* CONFETTI */
+
+function createConfetti(amount){
+
+    for(let i=0;i<amount;i++){
+
+        const c=document.createElement("div");
+
+        c.className="confetti";
+
+        c.style.left=Math.random()*100+"vw";
+
+        c.style.background=
+            `hsl(${Math.random()*360},100%,60%)`;
+
+        c.style.animationDuration=
+            (2+Math.random()*3)+"s";
+
+        c.style.width=
+            (5+Math.random()*8)+"px";
+
+        c.style.height=
+            (8+Math.random()*12)+"px";
+
+        document.body.appendChild(c);
+
+        setTimeout(()=>{
+            c.remove();
+        },6000);
+
+    }
+
+}
+
+
+/* FIREWORKS */
+
+function fireworks(){
+
+    for(let i=0;i<18;i++){
+
+        setTimeout(()=>{
+
+            const f=document.createElement("div");
+
+            f.className="firework";
+
+            f.style.left=(20+Math.random()*60)+"vw";
+
+            f.style.top=(15+Math.random()*50)+"vh";
+
+            f.style.background=
+                `hsl(${Math.random()*360},100%,60%)`;
+
+            document.body.appendChild(f);
+
+            setTimeout(()=>{
+                f.remove();
+            },1000);
+
+        },i*100);
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
